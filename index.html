@@ -154,6 +154,30 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
 .consent a{text-decoration:underline}
 .dlg .small{font-size:13px;color:var(--dim)}
 
+/* Pasek promocyjny */
+.promo{background:var(--accent);color:#141618;text-align:center;font-size:14px;font-weight:600;line-height:1.4;padding:9px var(--side)}
+.promo a{text-decoration:underline;white-space:nowrap}
+.promo a:hover{color:#000}
+/* Dowód sprzedaży */
+.proof{font-size:15px;color:var(--muted)}
+.proof a{color:var(--text);text-decoration:underline}
+.stats{max-width:1000px;margin:6px auto 22px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));text-align:center}
+.stats strong{display:block;font-family:var(--display);font-size:36px;line-height:1.05;color:var(--accent)}
+.stats span{font-size:14px;color:var(--dim)}
+/* Dlaczego teraz */
+.why{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.why-item{padding:22px;border-radius:14px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--card)}
+.why-item h3{font-size:24px;margin-bottom:6px}
+.why-item p{color:var(--dim)}
+.final-cta{display:flex;flex-wrap:wrap;gap:12px}
+/* Pulsujące przyciski „Kup” */
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(240,122,42,.65)}70%{box-shadow:0 0 0 16px rgba(240,122,42,0)}100%{box-shadow:0 0 0 0 rgba(240,122,42,0)}}
+@keyframes puls-jasny{0%{box-shadow:0 0 0 0 rgba(236,234,228,.6)}70%{box-shadow:0 0 0 16px rgba(236,234,228,0)}100%{box-shadow:0 0 0 0 rgba(236,234,228,0)}}
+@keyframes bicie{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.pulse{animation:puls 1.8s ease-out infinite,bicie 1.8s ease-in-out infinite}
+.btn-light.pulse{animation-name:puls-jasny,bicie}
+.pulse:hover,.pulse:focus-visible{animation-play-state:paused}
+
 /* Pasek „Kup” na telefonie */
 .mbar{display:none}
 
@@ -191,10 +215,12 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
   .mbar .btn{min-height:46px;padding:0 20px}
   .footer{padding-bottom:110px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}.pulse{animation:none}}
 </style>
 </head>
 <body>
+
+<div class="promo">Ponad 1000 sprzedanych ebooków · Pakiet 2 poradników taniej o 59,99 zł · <a href="#poradniki">Sprawdź ofertę →</a></div>
 
 <header class="header">
   <div class="header-in">
@@ -226,11 +252,12 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
     <div class="hero-copy">
       <a href="#poradniki" class="badge"><span class="dot"></span>Nowość: Plecak ewakuacyjny 72h</a>
       <h1>Spokojny plan na dni, kiedy coś przestaje działać</h1>
-      <p class="lead">Praktyczne poradniki dla polskich rodzin: co spakować, co kupić i co zrobić, gdy zabraknie prądu, wody albo trzeba szybko wyjść z domu. Bez straszenia i bez teorii.</p>
+      <p class="lead">Gdy zgaśnie prąd, zabraknie wody albo trzeba będzie wyjść z domu w kilka minut, będziesz dokładnie wiedzieć, co robić. Praktyczne poradniki z checklistami dla polskich rodzin – bez straszenia i bez teorii.</p>
       <div class="cta-row">
-        <button type="button" class="btn btn-primary" data-kup="plecak">Kup „Plecak 72h” – 89,99 zł</button>
+        <button type="button" class="btn btn-primary pulse" data-kup="plecak">Kup teraz za 89,99 zł</button>
         <a href="#w-srodku" class="btn btn-ghost">Co jest w środku</a>
       </div>
+      <p class="proof">Albo weź <a href="#poradniki">oba poradniki w pakiecie za 119,99 zł</a> i zaoszczędź 59,99 zł.</p>
       <ul class="ticks">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa05f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>PDF na e-mail po płatności</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa05f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Checklisty do wydruku</li>
@@ -257,7 +284,28 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
 </section>
 
 <section class="trust">
+  <div class="stats">
+    <div><strong>1000+</strong><span>sprzedanych ebooków</span></div>
+    <div><strong>30</strong><span>rozdziałów w dwóch poradnikach</span></div>
+    <div><strong>24 h</strong><span>maksymalnie na PDF na e-mail</span></div>
+    <div><strong>BLIK</strong><span>płatność bez zakładania konta</span></div>
+  </div>
   <p>Opieramy się na publicznych zaleceniach Państwowej Straży Pożarnej, Rządowego Centrum Bezpieczeństwa i rządowego Poradnika bezpieczeństwa i zawsze podajemy źródła. Nie jesteśmy instytucją państwową.</p>
+</section>
+
+<section id="dlaczego" class="section alt">
+  <div class="wrap stack" style="gap:32px">
+    <div class="intro">
+      <h2 class="h2">Kryzys nie uprzedza, kiedy przyjdzie</h2>
+      <p class="lead">Awaria prądu, powódź, pożar w bloku czy alarm – wtedy nie ma czasu na szukanie w internecie, co spakować. Plan trzeba mieć wcześniej. Wystarczy jeden weekend.</p>
+    </div>
+    <div class="why">
+      <div class="why-item"><h3>Wiesz, co robić</h3><p>Masz gotowy plan na pierwsze minuty i godziny, zamiast działać w panice.</p></div>
+      <div class="why-item"><h3>Nie przepłacasz</h3><p>Kupujesz tylko to, co naprawdę się przydaje, bez drogiego sprzętu z reklam.</p></div>
+      <div class="why-item"><h3>Cała rodzina jest gotowa</h3><p>Punkt spotkania, podział ról i checklisty dla dzieci, seniorów i zwierząt.</p></div>
+    </div>
+    <div><button type="button" class="btn btn-primary pulse" data-kup="plecak">Kup teraz i spakuj się w weekend</button></div>
+  </div>
 </section>
 
 <section id="poradniki" class="section">
@@ -281,7 +329,7 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
           </ul>
           <div class="buy">
             <span class="price">89,99 zł</span>
-            <button type="button" class="btn btn-primary" data-kup="plecak">Kup teraz</button>
+            <button type="button" class="btn btn-primary pulse" data-kup="plecak">Kup teraz</button>
           </div>
         </div>
       </article>
@@ -299,7 +347,7 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
           </ul>
           <div class="buy">
             <span class="price">89,99 zł</span>
-            <button type="button" class="btn btn-primary" data-kup="survival">Kup teraz</button>
+            <button type="button" class="btn btn-primary pulse" data-kup="survival">Kup teraz</button>
           </div>
         </div>
       </article>
@@ -312,13 +360,13 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
         <div class="product-body">
           <p>„Plecak ewakuacyjny 72h” i „Survival w mieście” razem: plan na szybkie wyjście z domu i na tygodnie w mieście bez prądu i wody.</p>
           <ul>
-            <li>Dwa pełne poradniki PDF</li>
+            <li>Dwa pełne poradniki PDF – niecałe 60 zł za sztukę</li>
             <li>Wszystkie checklisty i szablony do wydruku</li>
             <li>Zamiast 179,98 zł płacisz 119,99 zł</li>
           </ul>
           <div class="buy">
             <span class="price">119,99 zł</span>
-            <button type="button" class="btn btn-primary" data-kup="pakiet">Kup pakiet</button>
+            <button type="button" class="btn btn-primary pulse" data-kup="pakiet">Kup pakiet teraz</button>
           </div>
         </div>
       </article>
@@ -382,10 +430,13 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
 <section class="final">
   <div class="wrap final-in">
     <div>
-      <h2>Spakuj plecaki w jeden weekend</h2>
-      <p>„Plecak ewakuacyjny 72h” – 14 rozdziałów i checklisty do wydruku.</p>
+      <h2>Miej plan, zanim będzie potrzebny</h2>
+      <p>Ponad 1000 sprzedanych ebooków. Spakuj plecaki w ten weekend z „Plecakiem ewakuacyjnym 72h”.</p>
     </div>
-    <button type="button" class="btn btn-light" data-kup="plecak">Kup za 89,99 zł</button>
+    <div class="final-cta">
+      <button type="button" class="btn btn-light pulse" data-kup="plecak">Kup teraz za 89,99 zł</button>
+      <button type="button" class="btn btn-ghost" data-kup="pakiet">Pakiet 2 poradników – 119,99 zł</button>
+    </div>
   </div>
 </section>
 
@@ -422,7 +473,7 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
 <!-- Pasek zakupu na telefonie -->
 <div class="mbar" id="mbar" aria-hidden="true">
   <div class="mbar-t"><span>Plecak ewakuacyjny 72h</span><strong>89,99 zł</strong></div>
-  <button type="button" class="btn btn-primary" data-kup="plecak" tabindex="-1">Kup teraz</button>
+  <button type="button" class="btn btn-primary pulse" data-kup="plecak" tabindex="-1">Kup teraz</button>
 </div>
 
 <!-- Okno zakupu: zgody przed przejściem do HotPay -->
