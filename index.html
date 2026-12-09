@@ -216,6 +216,18 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
   .footer{padding-bottom:110px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}.pulse{animation:none}}
+/* Prawdziwe okładki ebooków */
+img.cover{padding:0;border:0;width:auto;aspect-ratio:5/8;object-fit:cover;background:#1b1e20}
+img.cover-back{top:6%;height:68%;left:50%;transform:translateX(-8%) rotate(6deg)}
+img.cover-front{top:13%;height:74%;left:50%;transform:translateX(-88%) rotate(-5deg)}
+.product-top{position:relative}
+.product-top .pill{position:absolute;top:16px;right:16px}
+.product-top h3{flex:1;min-width:0}
+.bundle .product-top h3{font-size:26px}
+.product-cover{flex:none;width:84px;height:auto;aspect-ratio:5/8;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.product-covers{flex:none;display:flex;align-items:flex-end}
+.product-covers .product-cover:first-child{transform:rotate(-4deg)}
+.product-covers .product-cover+.product-cover{margin-left:-44px;transform:rotate(5deg)}
 </style>
 </head>
 <body>
@@ -267,18 +279,8 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
 
     <div class="covers" aria-hidden="true">
       <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#4a5a37" stroke-width="2"><path d="M-20 420 C 120 360, 220 470, 360 400 S 560 330, 640 380"/><path d="M-20 370 C 110 300, 230 420, 360 350 S 560 280, 640 330"/><path d="M-20 320 C 100 240, 240 370, 370 300 S 560 230, 640 280"/><path d="M-20 270 C 90 180, 250 320, 380 250 S 560 180, 640 230"/><path d="M-20 220 C 80 120, 260 270, 390 200 S 560 130, 640 180"/><path d="M-20 170 C 70 60, 270 220, 400 150 S 560 80, 640 130"/><path d="M-20 120 C 60 0, 280 170, 410 100 S 560 30, 640 80"/></g></svg>
-      <div class="cover cover-back">
-        <small>Plan Przetrwania</small>
-        <span class="t">Survival w mieście</span>
-        <span class="s">30 dni bez wody, prądu i sklepów</span>
-        <svg class="art" viewBox="0 0 186 90" width="100%" aria-hidden="true"><path d="M0 90V60h18V38h22v52h8V22h26v68h10V48h20v42h12V30h24v60h10V52h18v38z" fill="#1f262b"/><g fill="#e9c46a"><rect x="56" y="34" width="5" height="6"/><rect x="122" y="42" width="5" height="6"/><rect x="26" y="48" width="5" height="6"/></g></svg>
-      </div>
-      <div class="cover cover-front">
-        <small>Plan Przetrwania</small>
-        <span class="t">Plecak<br>ewakuacyjny<br>72h</span>
-        <span class="s">Co spakować, kiedy wyjść i jak przetrwać trzy doby</span>
-        <svg class="art" viewBox="0 0 80 96" style="width:30%" aria-hidden="true"><g fill="none" stroke="#eceae4" stroke-width="3" stroke-linejoin="round"><path d="M28 14a12 12 0 0 1 24 0"/><rect x="12" y="14" width="56" height="76" rx="14"/><rect x="24" y="52" width="32" height="24" rx="5"/><path d="M12 36h56"/></g></svg>
-      </div>
+      <img class="cover cover-back" src="/img/okladka-survival-w-miescie.webp" width="480" height="767" alt="">
+      <img class="cover cover-front" src="/img/okladka-plecak-72h.webp" width="480" height="767" alt="">
     </div>
   </div>
 </section>
@@ -317,6 +319,7 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
     <div class="grid">
       <article class="product">
         <div class="product-top" style="background:#1b1e20">
+          <img class="product-cover" src="/img/okladka-plecak-72h.webp" width="480" height="767" alt="Okładka poradnika Plecak ewakuacyjny 72h" loading="lazy">
           <h3>Plecak<br>ewakuacyjny 72h</h3>
           <span class="pill">Nowość</span>
         </div>
@@ -336,6 +339,7 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
 
       <article class="product">
         <div class="product-top" style="background:#2b333a">
+          <img class="product-cover" src="/img/okladka-survival-w-miescie.webp" width="480" height="767" alt="Okładka poradnika Survival w mieście" loading="lazy">
           <h3>Survival<br>w mieście</h3>
         </div>
         <div class="product-body">
@@ -354,6 +358,7 @@ dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
 
       <article class="product bundle" style="border-color:#4a5a37">
         <div class="product-top" style="background:var(--green)">
+          <span class="product-covers"><img class="product-cover" src="/img/okladka-plecak-72h.webp" width="480" height="767" alt="Okładka poradnika Plecak ewakuacyjny 72h" loading="lazy"><img class="product-cover" src="/img/okladka-survival-w-miescie.webp" width="480" height="767" alt="Okładka poradnika Survival w mieście" loading="lazy"></span>
           <h3>Pakiet:<br>oba poradniki</h3>
           <span class="pill">Taniej o 59,99 zł</span>
         </div>
