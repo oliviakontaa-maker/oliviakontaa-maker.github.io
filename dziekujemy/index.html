@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dziękujemy za zakup – Plan Przetrwania</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23141618'/%3E%3Ccircle cx='18' cy='18' r='13' fill='none' stroke='%23eceae4' stroke-width='2'/%3E%3Cpath d='M18 8 L21.5 18 L14.5 18 Z' fill='%23f07a2a'/%3E%3Cpath d='M18 28 L21.5 18 L14.5 18 Z' fill='none' stroke='%23eceae4' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141618;--card:#1d2023;--line:#2f3337;--line2:#2a2e32;--text:#eceae4;--head:#f3f1ea;--muted:#c4c6c0;--dim:#a9aca6;--accent:#f07a2a;--green:#38452a;--side:max(5vw,20px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{font-family:'Barlow Semi Condensed',Inter,sans-serif;color:var(--head);margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}
+.header{border-bottom:1px solid var(--line2)}
+.header a{display:flex;align-items:center;gap:10px;max-width:1290px;margin:0 auto;padding:16px var(--side);text-decoration:none;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:22px}
+main{flex:1;padding:clamp(36px,7vw,88px) var(--side)}
+.box{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
+h1{font-size:clamp(36px,8vw,52px);line-height:1.04}
+.lead{color:var(--muted);font-size:18px}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:k}
+ol li{counter-increment:k;display:flex;gap:16px;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+ol li::before{content:counter(k);flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#141618;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol strong{display:block;color:var(--head);margin-bottom:2px}
+ol span{color:var(--dim)}
+.help{padding:18px;border-radius:14px;border:1px dashed #4a5055;color:var(--dim)}
+.help strong{color:var(--text)}
+.todo{background:#5a2d0c;color:#ffd7b5;padding:0 5px;border-radius:4px}
+.btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid #4a5055;text-decoration:none;font-weight:600}
+.btn:hover{border-color:#6b7277}
+footer{border-top:1px solid var(--line2);padding:24px var(--side) calc(24px + env(safe-area-inset-bottom));font-size:13px;color:#8c908a;text-align:center}
+@media (max-width:640px){.btn{align-self:stretch;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="/">
+    <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="#eceae4" stroke-width="2"/><path d="M18 7 L22 18 L18 29 L14 18 Z" fill="none" stroke="#eceae4" stroke-width="2" stroke-linejoin="round"/><path d="M18 7 L22 18 L14 18 Z" fill="#f07a2a"/></svg>
+    Plan Przetrwania
+  </a>
+</header>
+
+<main>
+  <div class="box">
+    <div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#eceae4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h1>Dziękujemy za zakup!</h1>
+    <p class="lead">Twoje zamówienie trafiło do nas. Oto co dzieje się teraz:</p>
+    <ol>
+      <li><div><strong>Księgujemy płatność</strong><span>BLIK zwykle od razu, przelew z banku może potrwać trochę dłużej.</span></div></li>
+      <li><div><strong>Wysyłamy PDF na Twój e-mail</strong><span>Na adres podany w HotPay, najpóźniej w ciągu 24 godzin od zaksięgowania wpłaty.</span></div></li>
+      <li><div><strong>Sprawdź też spam</strong><span>Jeśli wiadomość nie dotrze, zajrzyj do folderów „Spam” i „Oferty”.</span></div></li>
+    </ol>
+    <div class="help">
+      <strong>Coś nie tak?</strong> Napisz na <a href="mailto:kontakt@planprzetrwania.pl">kontakt@planprzetrwania.pl</a>, podając adres e-mail użyty przy płatności. Jeśli płatność się nie udała, wróć do sklepu i spróbuj ponownie.
+    </div>
+    <a class="btn" href="/">Wróć na stronę główną</a>
+  </div>
+</main>
+
+<footer>© 2026 Plan Przetrwania</footer>
+</body>
+</html>
