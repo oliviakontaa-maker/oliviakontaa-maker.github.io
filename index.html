@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan Przetrwania – poradniki na sytuacje kryzysowe</title>
+<meta name="description" content="Praktyczne poradniki PDF dla polskich rodzin: Plecak ewakuacyjny 72h i Survival w mieście. Co spakować, co kupić i co zrobić, gdy zabraknie prądu, wody albo trzeba szybko wyjść z domu.">
+<meta name="theme-color" content="#141618">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plan Przetrwania – Plecak ewakuacyjny 72h">
+<meta property="og:description" content="Spokojny plan na dni, kiedy coś przestaje działać. Poradniki PDF z checklistami do wydruku.">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23141618'/%3E%3Ccircle cx='18' cy='18' r='13' fill='none' stroke='%23eceae4' stroke-width='2'/%3E%3Cpath d='M18 8 L21.5 18 L14.5 18 Z' fill='%23f07a2a'/%3E%3Cpath d='M18 28 L21.5 18 L14.5 18 Z' fill='none' stroke='%23eceae4' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141618;--bg2:#1b1e20;--card:#1d2023;--line:#2f3337;--line2:#2a2e32;
+  --text:#eceae4;--head:#f3f1ea;--muted:#c4c6c0;--dim:#a9aca6;--faint:#8c908a;
+  --accent:#f07a2a;--accent-hover:#ff8c3f;--green:#38452a;--green-line:#4a5a37;--check:#8fa05f;
+  --display:'Barlow Semi Condensed',Inter,system-ui,sans-serif;
+  --side:max(5vw,20px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:hover{color:#fff}
+h1,h2,h3{font-family:var(--display);color:var(--head);margin:0;text-wrap:balance;font-weight:700}
+p{margin:0}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto}
+.section{padding:clamp(48px,7vw,96px) var(--side)}
+.alt{background:var(--bg2)}
+.stack{display:flex;flex-direction:column}
+.h2{font-size:clamp(32px,6vw,44px);line-height:1.05}
+.lead{color:var(--muted);font-size:clamp(16px,2.2vw,17px)}
+.intro{display:flex;flex-direction:column;gap:12px;max-width:680px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Przyciski */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid transparent;font:600 16px Inter,sans-serif;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:#141618}
+.btn-primary:hover{background:var(--accent-hover);color:#141618}
+.btn-ghost{border-color:#4a5055;color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:#6b7277}
+.btn-light{background:var(--text);color:#141618}
+.btn-light:hover{background:#fff;color:#141618}
+.btn-sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* Nagłówek */
+.header{position:sticky;top:0;z-index:20;background:rgba(20,22,24,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--side);max-width:1290px;margin:0 auto;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:22px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:26px;font-size:15px}
+.nav a:not(.btn){color:#d9d7cf;padding:10px 0}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1px solid #3a3f44;background:transparent;color:var(--text);cursor:pointer;align-items:center;justify-content:center}
+.header-buy{display:none}
+
+/* Hero */
+.hero{padding:clamp(28px,6vw,88px) var(--side) clamp(48px,6vw,88px)}
+.hero-grid{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,56px)}
+.hero-copy{flex:1 1 460px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:#23272a;font-size:14px;color:#d9d7cf}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.hero h1{font-size:clamp(38px,8.5vw,60px);line-height:1.04}
+.hero .lead{font-size:clamp(17px,2.4vw,18px);max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:var(--dim)}
+.ticks li{display:flex;align-items:center;gap:8px}
+
+/* Okładki – skalują się z kontenerem */
+.covers{flex:1 1 440px;position:relative;aspect-ratio:6/5.2;max-height:520px;border-radius:20px;background:var(--green);overflow:hidden;container-type:inline-size;min-width:0}
+.covers>svg{position:absolute;inset:0;width:100%;height:100%}
+.cover{position:absolute;border-radius:6px;display:flex;flex-direction:column;gap:2.2cqw;padding:5cqw 4.2cqw;box-shadow:0 24px 44px rgba(0,0,0,.48)}
+.cover small{font-size:max(9px,2cqw);color:#b0b6bb}
+.cover .t{font-family:var(--display);font-weight:700;line-height:1;color:var(--head)}
+.cover .s{font-size:max(9px,2.1cqw);color:#b0b6bb;line-height:1.35}
+.cover-back{top:13%;left:47%;width:38%;aspect-ratio:23/33;transform:rotate(6deg);background:#2b333a}
+.cover-back .t{font-size:5.2cqw}
+.cover-front{top:22%;left:16%;width:42%;aspect-ratio:25/35;transform:rotate(-5deg);background:#1b1e20;border-left:1.8cqw solid var(--accent)}
+.cover-front .t{font-size:4.9cqw}
+.cover{overflow:hidden}
+.cover .t{overflow-wrap:normal}
+.cover .art{margin-top:auto}
+
+.trust{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:22px var(--side)}
+.trust p{max-width:1000px;margin:0 auto;font-size:15px;color:var(--dim);text-align:center}
+
+/* Produkty */
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.product{display:flex;flex-direction:column;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.product-top{min-height:140px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 22px}
+.product-top h3{font-size:30px;line-height:1}
+.pill{padding:6px 10px;border-radius:999px;background:var(--accent);color:#141618;font-size:13px;font-weight:600;white-space:nowrap}
+.product-body{display:flex;flex-direction:column;gap:14px;padding:22px;flex:1}
+.product-body p{color:var(--muted)}
+.product-body ul{margin:0;padding-left:18px;color:#d9d7cf;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px}
+.price{font-family:var(--display);font-weight:700;font-size:30px;white-space:nowrap}
+.note{font-size:14px;color:var(--dim)}
+
+/* Zawartość */
+.chapters{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.chapter{padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.chapter h3{font-size:22px;margin-bottom:6px}
+.chapter p{font-size:15px;color:var(--dim)}
+
+.steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.step{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid #3a3f44}
+.step:last-child{border-top-color:var(--accent)}
+.step h3{font-size:24px}
+.step p{color:var(--dim)}
+
+.about{display:flex;flex-direction:column;gap:16px;max-width:760px}
+
+.faq{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.faq h3{font-size:22px;margin-bottom:6px}
+.faq p{color:var(--dim)}
+.faq a{text-decoration:underline;color:var(--text)}
+
+.final{background:var(--green);padding:clamp(40px,6vw,72px) var(--side)}
+.final-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.final h2{font-size:clamp(28px,5vw,36px);line-height:1.05}
+.final p{color:#dfe3d2;margin-top:8px}
+
+/* Stopka */
+.footer{padding:56px var(--side) 40px;border-top:1px solid var(--line2)}
+.footer-grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));font-size:15px}
+.footer-col{display:flex;flex-direction:column;gap:8px;color:var(--dim)}
+.footer-col strong{color:var(--text);font-weight:600}
+.footer-col a{color:var(--dim);padding:2px 0}
+.footer-col a:hover{color:#fff}
+.copy{max-width:1200px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--line2);font-size:13px;color:var(--faint)}
+/* Do uzupełnienia przed publikacją – zostaw widoczne, żeby nie umknęło */
+.todo{background:#5a2d0c;color:#ffd7b5;padding:0 5px;border-radius:4px}
+
+/* Okno zakupu */
+dialog.buy-dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog.buy-dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{display:flex;flex-direction:column;gap:18px;padding:26px}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg-head h2{font-size:28px;line-height:1.05}
+.dlg-price{font-family:var(--display);font-weight:700;font-size:24px;color:var(--accent);margin-top:4px}
+.x{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid #3a3f44;background:transparent;color:var(--text);font-size:22px;cursor:pointer}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid var(--line);background:#191c1e;cursor:pointer;font-size:15px;color:#d9d7cf;line-height:1.45}
+.consent input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
+.consent a{text-decoration:underline}
+.dlg .small{font-size:13px;color:var(--dim)}
+
+/* Pasek „Kup” na telefonie */
+.mbar{display:none}
+
+/* ===== Telefon i mały tablet ===== */
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .header-buy{display:inline-flex}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#16181a;border-bottom:1px solid var(--line2);padding:6px var(--side) 16px;display:none}
+  .nav.open{display:flex}
+  .nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line2);font-size:17px}
+  .nav .btn{margin-top:14px}
+  .header-right{display:flex;gap:10px;align-items:center}
+}
+@media (max-width:640px){
+  .logo{font-size:20px}
+  .logo svg{width:30px;height:30px}
+  .header-buy{display:none}
+  .cta-row .btn{flex:1 1 100%}
+  .ticks{flex-direction:column;gap:8px}
+  .covers{aspect-ratio:6/4.6}
+  .product-top{min-height:120px}
+  .product-top h3{font-size:27px}
+  .buy .btn{flex:1 1 100%}
+  .final-in .btn{width:100%}
+  /* okno zakupu jako arkusz od dołu */
+  dialog.buy-dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0;max-height:92dvh}
+  .dlg{padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+  .dlg .btn{width:100%}
+  /* przyklejony pasek zakupu */
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(20,22,24,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .mbar.show{transform:none}
+  .mbar-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .mbar-t span{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar-t strong{font-family:var(--display);font-size:22px}
+  .mbar .btn{min-height:46px;padding:0 20px}
+  .footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-in">
+    <a href="#" class="logo" aria-label="Plan Przetrwania – strona główna">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="#eceae4" stroke-width="2"/><path d="M18 7 L22 18 L18 29 L14 18 Z" fill="none" stroke="#eceae4" stroke-width="2" stroke-linejoin="round"/><path d="M18 7 L22 18 L14 18 Z" fill="#f07a2a"/></svg>
+      Plan Przetrwania
+    </a>
+    <div class="header-right">
+      <button type="button" class="btn btn-primary btn-sm header-buy" data-kup="plecak">Kup 72h</button>
+      <button type="button" class="menu-btn" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="menu" class="nav" aria-label="Menu główne">
+        <a href="#poradniki">Poradniki</a>
+        <a href="#w-srodku">Co w środku</a>
+        <a href="#jak-to-dziala">Jak to działa</a>
+        <a href="#pytania">Pytania</a>
+        <a href="#kontakt">Kontakt</a>
+        <button type="button" class="btn btn-primary btn-sm" data-kup="plecak">Kup „Plecak 72h”</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="start">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <a href="#poradniki" class="badge"><span class="dot"></span>Nowość: Plecak ewakuacyjny 72h</a>
+      <h1>Spokojny plan na dni, kiedy coś przestaje działać</h1>
+      <p class="lead">Praktyczne poradniki dla polskich rodzin: co spakować, co kupić i co zrobić, gdy zabraknie prądu, wody albo trzeba szybko wyjść z domu. Bez straszenia i bez teorii.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" data-kup="plecak">Kup „Plecak 72h” – 89,99 zł</button>
+        <a href="#w-srodku" class="btn btn-ghost">Co jest w środku</a>
+      </div>
+      <ul class="ticks">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa05f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>PDF na e-mail po płatności</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa05f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Checklisty do wydruku</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa05f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Źródła przy każdym rozdziale</li>
+      </ul>
+    </div>
+
+    <div class="covers" aria-hidden="true">
+      <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#4a5a37" stroke-width="2"><path d="M-20 420 C 120 360, 220 470, 360 400 S 560 330, 640 380"/><path d="M-20 370 C 110 300, 230 420, 360 350 S 560 280, 640 330"/><path d="M-20 320 C 100 240, 240 370, 370 300 S 560 230, 640 280"/><path d="M-20 270 C 90 180, 250 320, 380 250 S 560 180, 640 230"/><path d="M-20 220 C 80 120, 260 270, 390 200 S 560 130, 640 180"/><path d="M-20 170 C 70 60, 270 220, 400 150 S 560 80, 640 130"/><path d="M-20 120 C 60 0, 280 170, 410 100 S 560 30, 640 80"/></g></svg>
+      <div class="cover cover-back">
+        <small>Plan Przetrwania</small>
+        <span class="t">Survival w mieście</span>
+        <span class="s">30 dni bez wody, prądu i sklepów</span>
+        <svg class="art" viewBox="0 0 186 90" width="100%" aria-hidden="true"><path d="M0 90V60h18V38h22v52h8V22h26v68h10V48h20v42h12V30h24v60h10V52h18v38z" fill="#1f262b"/><g fill="#e9c46a"><rect x="56" y="34" width="5" height="6"/><rect x="122" y="42" width="5" height="6"/><rect x="26" y="48" width="5" height="6"/></g></svg>
+      </div>
+      <div class="cover cover-front">
+        <small>Plan Przetrwania</small>
+        <span class="t">Plecak<br>ewakuacyjny<br>72h</span>
+        <span class="s">Co spakować, kiedy wyjść i jak przetrwać trzy doby</span>
+        <svg class="art" viewBox="0 0 80 96" style="width:30%" aria-hidden="true"><g fill="none" stroke="#eceae4" stroke-width="3" stroke-linejoin="round"><path d="M28 14a12 12 0 0 1 24 0"/><rect x="12" y="14" width="56" height="76" rx="14"/><rect x="24" y="52" width="32" height="24" rx="5"/><path d="M12 36h56"/></g></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <p>Opieramy się na publicznych zaleceniach Państwowej Straży Pożarnej, Rządowego Centrum Bezpieczeństwa i rządowego Poradnika bezpieczeństwa i zawsze podajemy źródła. Nie jesteśmy instytucją państwową.</p>
+</section>
+
+<section id="poradniki" class="section">
+  <div class="wrap stack" style="gap:36px">
+    <div class="intro">
+      <h2 class="h2">Poradniki</h2>
+      <p class="lead">Dwa poradniki, które się uzupełniają: jeden na wyjście z domu w kilka minut, drugi na tygodnie bez prądu i wody w mieście. Razem kupisz je taniej.</p>
+    </div>
+    <div class="grid">
+      <article class="product">
+        <div class="product-top" style="background:#1b1e20">
+          <h3>Plecak<br>ewakuacyjny 72h</h3>
+          <span class="pill">Nowość</span>
+        </div>
+        <div class="product-body">
+          <p>Krok po kroku do spakowanych plecaków i rodzinnego planu ewakuacji w jeden weekend.</p>
+          <ul>
+            <li>14 rozdziałów, od alarmów po powrót do domu</li>
+            <li>Checklisty dla dorosłego, dziecka, seniora i zwierzęcia</li>
+            <li>Plan rodzinny do wypełnienia</li>
+          </ul>
+          <div class="buy">
+            <span class="price">89,99 zł</span>
+            <button type="button" class="btn btn-primary" data-kup="plecak">Kup teraz</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-top" style="background:#2b333a">
+          <h3>Survival<br>w mieście</h3>
+        </div>
+        <div class="product-body">
+          <p>30 dni bez wody, prądu i sklepów w bloku: zapasy, woda, ciepło, higiena i bezpieczeństwo rodziny.</p>
+          <ul>
+            <li>Ponad 120 stron, 16 rozdziałów</li>
+            <li>Plan na 24 godziny, 3 dni, tydzień i 30 dni</li>
+            <li>Listy zakupów i szablony do wydruku</li>
+          </ul>
+          <div class="buy">
+            <span class="price">89,99 zł</span>
+            <button type="button" class="btn btn-primary" data-kup="survival">Kup teraz</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" style="border-color:#4a5a37">
+        <div class="product-top" style="background:var(--green)">
+          <h3>Pakiet:<br>oba poradniki</h3>
+          <span class="pill">Taniej o 59,99 zł</span>
+        </div>
+        <div class="product-body">
+          <p>„Plecak ewakuacyjny 72h” i „Survival w mieście” razem: plan na szybkie wyjście z domu i na tygodnie w mieście bez prądu i wody.</p>
+          <ul>
+            <li>Dwa pełne poradniki PDF</li>
+            <li>Wszystkie checklisty i szablony do wydruku</li>
+            <li>Zamiast 179,98 zł płacisz 119,99 zł</li>
+          </ul>
+          <div class="buy">
+            <span class="price">119,99 zł</span>
+            <button type="button" class="btn btn-primary" data-kup="pakiet">Kup pakiet</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Płacisz BLIK-iem lub szybkim przelewem przez HotPay. Nie zakładasz konta.</p>
+  </div>
+</section>
+
+<section id="w-srodku" class="section alt">
+  <div class="wrap stack" style="gap:32px">
+    <div class="intro">
+      <h2 class="h2">Co jest w „Plecaku ewakuacyjnym 72h”</h2>
+      <p class="lead">Każdy rozdział kończy się krótką listą rzeczy do plecaka. Na końcu czekają checklisty do wydruku.</p>
+    </div>
+    <div class="chapters">
+      <div class="chapter"><h3>Kiedy wyjść z domu</h3><p>Zagrożenia w Polsce, sygnały alarmowe, Alert RCB i RSO.</p></div>
+      <div class="chapter"><h3>Plecak i pakowanie</h3><p>Pojemność, waga, co gdzie włożyć i gdzie go trzymać.</p></div>
+      <div class="chapter"><h3>Woda</h3><p>Ile nosić, jak uzdatniać i czego nie pić nawet po przegotowaniu.</p></div>
+      <div class="chapter"><h3>Jedzenie na 3 dni</h3><p>Lekkie produkty, przykładowy dzień i bezpieczne gotowanie.</p></div>
+      <div class="chapter"><h3>Ciepło, światło, łączność</h3><p>Ubranie warstwami, sen w punkcie zakwaterowania, radio i powerbank.</p></div>
+      <div class="chapter"><h3>Apteczka i dokumenty</h3><p>Stałe leki, apteczka, kopie dokumentów i gotówka.</p></div>
+      <div class="chapter"><h3>Dziecko, senior, zwierzę</h3><p>Osobny lekki plecak i rzeczy, o których łatwo zapomnieć.</p></div>
+      <div class="chapter"><h3>Plan i pierwsze 72 godziny</h3><p>Punkt spotkania, kto kogo odbiera i co robić etap po etapie.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="jak-to-dziala" class="section">
+  <div class="wrap stack" style="gap:32px">
+    <h2 class="h2">Jak to działa</h2>
+    <div class="steps">
+      <div class="step"><h3>Wybierasz poradnik</h3><p>Płacisz BLIK-iem lub przelewem przez HotPay. Nie zakładasz konta.</p></div>
+      <div class="step"><h3>Dostajesz PDF</h3><p>Po zaksięgowaniu wpłaty wysyłamy plik na adres e-mail podany przy płatności.</p></div>
+      <div class="step"><h3>Pakujesz w weekend</h3><p>Drukujesz checklisty, robisz zakupy i spokojnie pakujesz plecaki.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="o-nas" class="section alt">
+  <div class="wrap about">
+    <h2 class="h2">Dlaczego Plan Przetrwania</h2>
+    <p class="lead">Piszemy dla zwykłych rodzin, nie dla fanów apokalipsy. Zamiast paniki dajemy listy, plany i konkretne kroki.</p>
+    <p class="lead">Każdą zasadę sprawdzamy w oficjalnych źródłach i podajemy je przy rozdziałach, żebyś mógł sam to zweryfikować.</p>
+  </div>
+</section>
+
+<section id="pytania" class="section">
+  <div class="wrap stack" style="gap:28px">
+    <h2 class="h2">Częste pytania</h2>
+    <div class="faq">
+      <div><h3>W jakim formacie jest poradnik?</h3><p>PDF, który otworzysz na telefonie, komputerze i czytniku. Checklisty są gotowe do druku na A4.</p></div>
+      <div><h3>Kiedy dostanę plik?</h3><p>Po zaksięgowaniu płatności wysyłamy PDF na adres e-mail podany w HotPay, najpóźniej w ciągu 24 godzin. Jeśli nic nie przyjdzie, zajrzyj do spamu i napisz do nas.</p></div>
+      <div><h3>Jak mogę zapłacić?</h3><p>BLIK-iem albo szybkim przelewem z większości polskich banków. Płatność obsługuje operator HotPay.</p></div>
+      <div><h3>Czy to poradnik dla preppersów?</h3><p>Nie. Dla zwykłych rodzin w mieście i na wsi, bez drogiego sprzętu.</p></div>
+      <div><h3>Czy mogę zwrócić ebook?</h3><p>Ebook to treść cyfrowa. Przed płatnością prosimy o zgodę na dostarczenie pliku od razu: po jego otrzymaniu prawo odstąpienia od umowy wygasa. Szczegóły i reklamacje opisuje <a href="/regulamin/">regulamin</a>.</p></div>
+      <div><h3>Mam pytanie przed zakupem</h3><p>Napisz na <a href="mailto:kontakt@planprzetrwania.pl">kontakt@planprzetrwania.pl</a>. Odpowiadamy na każdą wiadomość.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-in">
+    <div>
+      <h2>Spakuj plecaki w jeden weekend</h2>
+      <p>„Plecak ewakuacyjny 72h” – 14 rozdziałów i checklisty do wydruku.</p>
+    </div>
+    <button type="button" class="btn btn-light" data-kup="plecak">Kup za 89,99 zł</button>
+  </div>
+</section>
+
+</main>
+
+<footer id="kontakt" class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <strong style="font-family:var(--display);font-size:22px;font-weight:700">Plan Przetrwania</strong>
+      <span>Praktyczne poradniki na sytuacje kryzysowe.</span>
+    </div>
+    <nav class="footer-col" aria-label="Sklep">
+      <strong>Sklep</strong>
+      <a href="#poradniki">Poradniki</a>
+      <a href="#w-srodku">Co w środku</a>
+      <a href="#pytania">Częste pytania</a>
+    </nav>
+    <nav class="footer-col" aria-label="Informacje">
+      <strong>Informacje</strong>
+      <a href="/regulamin/">Regulamin sklepu</a>
+      <a href="/polityka-prywatnosci/">Polityka prywatności</a>
+    </nav>
+    <div class="footer-col">
+      <strong>Sprzedawca</strong>
+      <span>Szymon Gardas</span>
+      <span>ul. Henryka Brodatego 14a</span>
+      <span>02-496 Warszawa</span>
+      <span>E-mail: <a href="mailto:kontakt@planprzetrwania.pl">kontakt@planprzetrwania.pl</a></span>
+    </div>
+  </div>
+  <p class="copy">© 2026 Plan Przetrwania. Poradniki nie zastępują poleceń służb ratunkowych ani porady lekarza.</p>
+</footer>
+
+<!-- Pasek zakupu na telefonie -->
+<div class="mbar" id="mbar" aria-hidden="true">
+  <div class="mbar-t"><span>Plecak ewakuacyjny 72h</span><strong>89,99 zł</strong></div>
+  <button type="button" class="btn btn-primary" data-kup="plecak" tabindex="-1">Kup teraz</button>
+</div>
+
+<!-- Okno zakupu: zgody przed przejściem do HotPay -->
+<dialog class="buy-dialog" id="kup" aria-labelledby="kup-tytul">
+  <form class="dlg" id="kup-form" method="dialog">
+    <div class="dlg-head">
+      <div>
+        <h2 id="kup-tytul">Plecak ewakuacyjny 72h</h2>
+        <p class="dlg-price" id="kup-cena">89,99 zł</p>
+      </div>
+      <button type="button" class="x" id="kup-zamknij" aria-label="Zamknij">×</button>
+    </div>
+    <label class="consent">
+      <input type="checkbox" id="zgoda-regulamin" required>
+      <span>Akceptuję <a href="/regulamin/" target="_blank" rel="noopener">regulamin sklepu</a> i zapoznałem się z <a href="/polityka-prywatnosci/" target="_blank" rel="noopener">polityką prywatności</a>.</span>
+    </label>
+    <label class="consent">
+      <input type="checkbox" id="zgoda-tresc" required>
+      <span>Proszę o dostarczenie ebooka przed upływem 14 dni na odstąpienie od umowy. Wiem, że po otrzymaniu pliku utracę prawo odstąpienia od umowy.</span>
+    </label>
+    <button type="submit" class="btn btn-primary" id="kup-dalej" disabled>Przejdź do płatności</button>
+    <p class="small">Za chwilę przejdziesz do bezpiecznej płatności HotPay (BLIK lub przelew). Podaj tam adres e-mail – na niego wyślemy PDF.</p>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  // ── Ustawienia płatności HotPay ──────────────────────────────
+  // Sekret usługi z panelu HotPay (sklep planprzetrwania.pl). Ten klucz jest jawny – to zwykły identyfikator linku płatności.
+  var HOTPAY_SEKRET = 'NE9WU285VU5Uc3llc25BVGxGQnhlTlNuUW13cjVLb0pmMjdzdnJTSzV6dz0,';
+  var PRODUKTY = {
+    plecak:   { tytul: 'Plecak ewakuacyjny 72h', nazwa: 'Ebook: Plecak ewakuacyjny 72h', kwota: '89.99', cena: '89,99 zł', kod: 'PE72' },
+    survival: { tytul: 'Survival w mieście',      nazwa: 'Ebook: Survival w mieście',      kwota: '89.99', cena: '89,99 zł', kod: 'SWM' },
+    pakiet:   { tytul: 'Pakiet: oba poradniki',   nazwa: 'Pakiet: Plecak ewakuacyjny 72h + Survival w mieście', kwota: '119.99', cena: '119,99 zł', kod: 'PAK' }
+  };
+  // Po płatności klient wraca na stronę /dziekujemy/ tej samej domeny.
+  var ADRES_POWROTU = /^https?:$/.test(location.protocol)
+    ? location.origin + '/dziekujemy/'
+    : 'https://planprzetrwania.pl/dziekujemy/';
+
+  function linkHotPay(p){
+    var id = p.kod + '-' + Date.now().toString(36).toUpperCase();
+    var pola = [
+      ['SEKRET', HOTPAY_SEKRET], ['KWOTA', p.kwota], ['NAZWA_USLUGI', p.nazwa],
+      ['ADRES_WWW', ADRES_POWROTU], ['ID_ZAMOWIENIA', id], ['EMAIL', ''], ['DANE_OSOBOWE', '']
+    ];
+    return 'https://platnosc.hotpay.pl/?' + pola.map(function(kv){ return kv[0] + '=' + encodeURIComponent(kv[1]); }).join('&');
+  }
+
+  // ── Okno zakupu ─────────────────────────────────────────────
+  var dlg = document.getElementById('kup');
+  var form = document.getElementById('kup-form');
+  var z1 = document.getElementById('zgoda-regulamin');
+  var z2 = document.getElementById('zgoda-tresc');
+  var dalej = document.getElementById('kup-dalej');
+  var wybrany = PRODUKTY.plecak;
+
+  function odswiez(){ dalej.disabled = !(z1.checked && z2.checked); }
+  z1.addEventListener('change', odswiez);
+  z2.addEventListener('change', odswiez);
+
+  function otworz(klucz){
+    wybrany = PRODUKTY[klucz] || PRODUKTY.plecak;
+    document.getElementById('kup-tytul').textContent = wybrany.tytul;
+    document.getElementById('kup-cena').textContent = wybrany.cena;
+    z1.checked = false; z2.checked = false; odswiez();
+    zamknijMenu();
+    if (typeof dlg.showModal === 'function') { dlg.showModal(); }
+    else { if (confirm('Przejść do płatności za: ' + wybrany.tytul + '?')) location.href = linkHotPay(wybrany); }
+  }
+  document.querySelectorAll('[data-kup]').forEach(function(b){
+    b.addEventListener('click', function(){ otworz(b.getAttribute('data-kup')); });
+  });
+  document.getElementById('kup-zamknij').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!(z1.checked && z2.checked)) return;
+    dalej.disabled = true; dalej.textContent = 'Przekierowuję…';
+    location.href = linkHotPay(wybrany);
+  });
+
+  // ── Menu na telefonie ───────────────────────────────────────
+  var menuBtn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+  function zamknijMenu(){ menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', function(){
+    var otwarte = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', otwarte ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', zamknijMenu); });
+
+  // ── Pasek „Kup” na telefonie: pojawia się po przewinięciu za hero ──
+  var mbar = document.getElementById('mbar');
+  var hero = document.getElementById('start');
+  var finalSec = document.querySelector('.final');
+  if ('IntersectionObserver' in window) {
+    var heroWidoczne = true, finalWidoczne = false;
+    function ustaw(){ var pokaz = !heroWidoczne && !finalWidoczne; mbar.classList.toggle('show', pokaz); mbar.setAttribute('aria-hidden', pokaz ? 'false' : 'true'); mbar.querySelector('button').tabIndex = pokaz ? 0 : -1; }
+    new IntersectionObserver(function(e){ heroWidoczne = e[0].isIntersecting; ustaw(); }).observe(hero);
+    new IntersectionObserver(function(e){ finalWidoczne = e[0].isIntersecting; ustaw(); }).observe(finalSec);
+  }
+})();
+</script>
+</body>
+</html>
